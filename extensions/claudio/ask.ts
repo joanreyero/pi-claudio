@@ -5,7 +5,9 @@
  * The dialog uses the permission-dialog chrome (`dialogLines`), one question at a time with a tab-like
  * header row when there are several. Options are `❯ 1. Label` + a dim description; the last option is
  * always "Type something else." which opens an inline input. Keys: 1-9, ↑/↓, enter, space (toggle in
- * multiSelect), esc (cancel → "User cancelled").
+ * multiSelect), esc (cancel → "User cancelled"). With `timeout_seconds` the dialog closes by itself when
+ * nobody answers in time, and the result says so: a deliberate addition to Claude Code's tool, for agents that
+ * must not stand still for hours behind an open question.
  *
  * Rendering in the transcript (`● Asking question` / `● Asked question` + `⎿ Header → answer`) lives in
  * tools.ts and reads `AskDetails` from the result.
@@ -37,6 +39,7 @@ const QuestionSchema = Type.Object({
 
 const AskParams = Type.Object({
 	questions: Type.Array(QuestionSchema, { minItems: 1, maxItems: 4, description: "1–4 questions to ask the user" }),
+	timeout_seconds: Type.Optional(Type.Integer({ minimum: 10, maximum: 86400, description: "Close the dialog by itself after this many seconds without an answer; the result then says that nobody answered. Set it when the user may be away and other work must not wait behind the question. Omit it to wait for as long as it takes." })),
 });
 
 type AskInput = Static<typeof AskParams>;
@@ -46,13 +49,25 @@ export type AskQuestion = Static<typeof QuestionSchema>;
 export interface AskDetails {
 	answers: { header: string; question: string; answer: string }[];
 	cancelled: boolean;
+	/** True when `timeout_seconds` ran out before the user answered (then `cancelled` is true too). */
+	timedOut?: boolean;
 }
 
 const DESCRIPTION = `Use this tool when you need the user to make a decision before you can continue: to clarify an ambiguous request, choose between implementation approaches, or confirm something that cannot be inferred from the code.
 
 Ask 1–4 questions at once; each has 2–4 options with a short label and a one-line description, and a header of at most 12 characters shown as a tab. Put the recommended option first and say why in its description. The user can always type a free-text answer instead, so do not add an "Other" option. Use multiSelect when several options can apply at the same time.
 
-Do not use it for questions you can answer by reading the code, and do not ask for permission to run tools (the permission system does that). The result lists the user's answer per question; if the user cancels, continue as best you can or ask in plain text.`;
+Do not use it for questions you can answer by reading the code, and do not ask for permission to run tools (the permission system does that). The result lists the user's answer per question; if the user cancels, continue as best you can or ask in plain text.
+
+While the dialog is open nothing else runs: no wake, no follow-up message reaches you. When the user may be away, set timeout_seconds (for example 300): if nobody answers in that time the dialog closes by itself and the result says so; then ask in plain text and continue.`;
+
+/** "45 s", "5 min", "2 h": the wait named in the timed-out result. */
+function formatWait(ms: number): string {
+	const s = Math.round(ms / 1000);
+	if (s < 120) return `${s} s`;
+	if (s < 7200) return `${Math.round(s / 60)} min`;
+	return `${Math.round(s / 3600)} h`;
+}
 
 // ───────────────────────────── dialog ─────────────────────────────
 
@@ -254,16 +269,32 @@ export function setupAsk(pi: ExtensionAPI): void {
 				};
 			}
 			bus.set("dialog", { kind: "ask" });
+			// An open dialog blocks the turn: no wake reaches the agent. With timeout_seconds it closes by itself.
+			const timeoutMs = (params.timeout_seconds ?? 0) * 1000;
+			let timedOut = false;
+			let timer: ReturnType<typeof setTimeout> | undefined;
 			let answers: AnswerState[] | undefined;
 			try {
-				answers = await ctx.ui.custom<AnswerState[] | undefined>((_tui, _theme, _kb, done) => new AskDialog(questions, done), { overlay: false });
+				answers = await ctx.ui.custom<AnswerState[] | undefined>((_tui, _theme, _kb, done) => {
+					if (timeoutMs > 0) {
+						timer = setTimeout(() => {
+							timedOut = true;
+							done(undefined);
+						}, timeoutMs);
+					}
+					return new AskDialog(questions, done);
+				}, { overlay: false });
 			} finally {
+				if (timer) clearTimeout(timer);
 				bus.set("dialog", null);
 			}
 			if (!answers) {
+				const text = timedOut
+					? `No answer in ${formatWait(timeoutMs)}: the question closed by itself. The user may be away. Ask in plain text and continue.`
+					: "User cancelled";
 				return {
-					content: [{ type: "text", text: "User cancelled" }],
-					details: { answers: [], cancelled: true },
+					content: [{ type: "text", text }],
+					details: { answers: [], cancelled: true, timedOut },
 				};
 			}
 			const rows = questions.map((q, i) => ({ header: q.header, question: q.question, answer: answerText(q, answers![i]!) }));

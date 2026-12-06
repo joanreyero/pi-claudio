@@ -143,7 +143,7 @@ A command is "safe" (never asked) only when every piece of it — across `|`, `&
 
 ## AskUserQuestion
 
-`ask_user_question` lets the model stop and ask you to decide (1–4 questions, 2–4 options each, optional multi-select). Keys: `1`–`9`, `↑`/`↓`, enter, space to toggle, `←`/`→` between questions, esc to cancel. The last option is always "Type something else."
+`ask_user_question` lets the model stop and ask you to decide (1–4 questions, 2–4 options each, optional multi-select). Keys: `1`–`9`, `↑`/`↓`, enter, space to toggle, `←`/`→` between questions, esc to cancel. The last option is always "Type something else." The model can pass `timeout_seconds`: the dialog then closes by itself when nobody answers in that time, and the model is told so (not in Claude Code: an open question blocks the agent, so no background wake reaches it while you are away).
 
 ```
 ● Asking question
