@@ -75,4 +75,4 @@ Consumers a review must read:
 
 - **The pull request (GitHub):** post the verdict comment directly on the pull request.
 - **`pi-claudio-expert`:** one line by aweb mail only when an instance is running (`oats status --json`).
-- **Joan and the desk:** never. `pi-claudio-expert` owns the merge and Joan's decisions.
+- **Joan:** never. `pi-claudio-expert` owns the merge and Joan's decisions.
