@@ -6,4 +6,4 @@ knowledge: none     # no knowledge base yet: the repository's docs stand in
 capabilities:
   oats.maintainer: { from: package }
   reyero.team-rules: { from: github.com/joanreyero/reyero-oats }
-launch: { harness: pi, model: claude-fable-5.1 }   # decisions about the project are made with fable (Joan, 2026-10-23)
+launch: { harness: pi, model: github-copilot/gpt-6.2-astra }   # "reviewers are astra latest", on Copilot (Joan, 2026-12-08)

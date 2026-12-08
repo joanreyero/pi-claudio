@@ -6,4 +6,4 @@ knowledge: none     # what it learns goes into the repository's docs and comment
 capabilities:
   oats.developer: { from: package }
   reyero.team-rules: { from: github.com/joanreyero/reyero-oats }
-launch: { harness: pi }
+launch: { harness: pi, model: github-copilot/gemini-4-neon }   # "code writers are neon", on Copilot (Joan, 2026-12-08)
