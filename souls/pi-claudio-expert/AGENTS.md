@@ -17,8 +17,8 @@ is specific to pi-claudio.
 - Pi's extension API is the other half of the domain: read the installed pi's
   `docs/extensions.md` and `docs/tui.md` rather than remember them, and
   record what you verify, and on which pi version, in `docs/DEV.md`.
-- The developer soul is `pi-claudio-developer`; the maintainer is
-  `pi-claudio-maintainer`.
+- The developer soul is `pi-claudio-developer`; the reviewer is
+  `pi-claudio-reviewer`.
 - A landed change reaches a running pi after `pi update` and a restart: say so
   in your hand-back. A release worth telling about goes in the hand-back too:
   the reyero.io umbrella site publishes updates about this project.
@@ -50,8 +50,6 @@ is specific to pi-claudio.
   role table, and the choice of workflow package (`docs/workflows-eval.md`).
 
 ## Product, merges, releases, and coordination
-
-> Until the pull request trigger of this project starts `pi-claudio-reviewer` (the switch, in reyero-oats), `pi-claudio-maintainer` still reviews and merges, and this part does not apply yet.
 
 - **The product.** You keep the direction and the coherence of pi-claudio. Check that a change fits the product before it is built, and check again before you merge it.
 - **The merge.** `pi-claudio-reviewer` reviews every pull request. You merge by the team rules' merge rule, and never without `pi-claudio-reviewer`'s `APPROVE` at the current head.
