@@ -35,8 +35,9 @@ the method; this file is what is specific to this repository.
   line fits the width; state only under `~/.pi/agent/claudio/`; `/claudio setup`
   merges settings and never overrides a theme the user chose.
 - Branches `agents/<your instance>`, PRs target `main`; hand the reviewed branch
-  to `pi-claudio-expert`, who verifies and lands it; `pi-claudio-maintainer`
-  reviews and merges on Joan's yes.
+  to `pi-claudio-expert`, who verifies and opens the pull request;
+  `pi-claudio-reviewer` reviews it, and `pi-claudio-expert` merges by the team
+  rules' merge rule.
 - Brief your `code-reviewer` with `.agents/skills/review-guidelines/SKILL.md`.
 
 ## Docs to keep true
