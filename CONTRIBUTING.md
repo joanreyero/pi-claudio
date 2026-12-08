@@ -16,5 +16,7 @@ Every pull request is reviewed against
 [`.agents/skills/review-guidelines/SKILL.md`](.agents/skills/review-guidelines/SKILL.md):
 what every change keeps true, the test gate, the consumers to read. You can run
 the same review yourself before opening a PR by loading that skill in pi, Claude
-Code or Codex from a checkout, or just by reading it. The maintainer posts a
-verdict on the PR; merges are squash merges by the maintainer.
+Code or Codex from a checkout, or just by reading it. The project's reviewer
+(`pi-claudio-reviewer`, which a trigger starts on every pull request) posts a
+verdict on the PR, bound to the commit that it reviewed; merges are squash
+merges by the expert (`pi-claudio-expert`).
