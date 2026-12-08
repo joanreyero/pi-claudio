@@ -6,4 +6,5 @@ knowledge: none     # no knowledge base yet: the repository's docs stand in
 capabilities:
   oats.maintainer: { from: package }
   reyero.team-rules: { from: github.com/joanreyero/reyero-oats }
+  reyero.vision-system: { from: github.com/joanreyero/reyero-oats }   # reviewer: checks every PR against the vision of the whole and names any broken rule
 launch: { harness: pi, model: github-copilot/gpt-6.2-astra }   # "reviewers are astra latest", on Copilot (Joan, 2026-12-08)
