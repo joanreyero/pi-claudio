@@ -1,0 +1,10 @@
+schemaVersion: 2
+name: pi-claudio-reviewer
+description: "The pi-claudio reviewer: reviews each pull request to pi-claudio (the pi package that makes pi look and feel like Claude Code) at its exact head (is it technically sound, is it safe, does it keep the rules of the vision), posts the verdict on the pull request, and does nothing else: no merge, no release, no build."
+work: directory     # it checks out the pull request into its own work/; it never edits the repository
+knowledge: none     # the vision, the repository's docs and the pull request's checkout stand in
+capabilities:
+  oats.code-review: { from: package }   # the four review skills; AGENTS.md replaces its pre-PR attached workflow
+  reyero.team-rules: { from: github.com/joanreyero/reyero-oats }
+  reyero.vision-system: { from: github.com/joanreyero/reyero-oats }   # reviewer: names any broken rule by its number
+launch: { harness: pi, model: github-copilot/gpt-6.2-astra }   # "reviewers are astra latest", on Copilot (Joan, 2026-12-08)
