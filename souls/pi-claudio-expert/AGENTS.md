@@ -11,7 +11,7 @@ is specific to pi-claudio.
   permission modes, AskUserQuestion, background tasks that wake the agent, PR
   watching, todos, rewind, workflows integration, herdr bridge, Claude Code
   agents for workflows), the `themes/claudio.json` theme and `scripts/`
-  (`pr-watch`, `pi-snap.sh`). No build step; pi loads the `.ts` directly.
+  (`pr-watch`, `pi-snap.sh`).
 - Its reference is Claude Code itself: a spec for a new surface names the
   Claude Code behaviour it reproduces, with its exact shape and wording.
 - Pi's extension API is the other half of the domain: read the installed pi's
@@ -29,8 +29,9 @@ is specific to pi-claudio.
   spinner, dialogs, footer, permission modes, AskUserQuestion, todos, rewind)
   reproduces Claude Code's shape and wording. A change that drifts from it, or
   adds chrome Claude Code does not have, needs a reason in the pull request.
-- **No build step, no `dependencies`.** The pi packages and `typebox` stay
-  host-provided `peerDependencies`, with no `node_modules` in the package.
+- **No build step, no `dependencies`.** Pi loads the `.ts` files directly. The
+  pi packages and `typebox` stay host-provided `peerDependencies`, with no
+  `node_modules` in the package.
 - **One module per concern, state through the bus.** `docs/DEV.md` lists which
   file owns what; cross-module state goes through `shared.ts`'s bus,
   per-module state stays module-local, and `index.ts` keeps its documented
