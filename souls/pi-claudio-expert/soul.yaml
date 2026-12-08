@@ -7,4 +7,4 @@ capabilities:
   oats.engineering-expert: { from: package }
   reyero.team-rules: { from: github.com/joanreyero/reyero-oats }
   reyero.vision-system: { from: github.com/joanreyero/reyero-oats }   # planner: every change moves toward the vision of the whole
-launch: { harness: pi, model: github-copilot/claude-fable-5.2 }   # "planners are fable", on Copilot (Joan, 2026-12-08)
+launch: { harness: claude, model: claude-fable-5-2 }   # "planners still fable", on Claude Code (Joan, 2026-12-08: Copilot is over)

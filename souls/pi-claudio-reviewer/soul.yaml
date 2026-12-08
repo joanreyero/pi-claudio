@@ -7,4 +7,4 @@ capabilities:
   oats.code-review: { from: package }   # the four review skills; AGENTS.md replaces its pre-PR attached workflow
   reyero.team-rules: { from: github.com/joanreyero/reyero-oats }
   reyero.vision-system: { from: github.com/joanreyero/reyero-oats }   # reviewer: names any broken rule by its number
-launch: { harness: pi, model: github-copilot/gpt-6.2-astra }   # "reviewers are astra latest", on Copilot (Joan, 2026-12-08)
+launch: { harness: claude, model: claude-opus-5-5 }   # reviewers: "Claude with probably Opus" (Joan, 2026-12-08: Copilot is over)
