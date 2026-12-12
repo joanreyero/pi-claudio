@@ -5,6 +5,6 @@ work: directory     # it plans and coordinates; it may keep its own worktrees fo
 knowledge: none     # the project's knowledge is its own docs/; no knowledge base yet
 capabilities:
   oats.engineering-expert: { from: package }
-  reyero.team-rules: { from: github.com/joanreyero/reyero-oats }
-  reyero.vision-system: { from: github.com/joanreyero/reyero-oats }   # planner: every change moves toward the vision of the whole
+  reyero.team-rules: { from: github.com/joanreyero/universe }
+  reyero.vision-system: { from: github.com/joanreyero/universe }   # planner: every change moves toward the vision of the whole
 launch: { harness: claude, model: claude-fable-5-2 }   # "planners still fable", on Claude Code (Joan, 2026-12-08: Copilot is over)
