@@ -39,5 +39,3 @@ Get it on the plan, so that nobody asks twice.
 ## What needs no word from Joan
 
 - To merge every other change by the merge rule. It is live at a person's next `pi update`, so say in your report when a change needs `/claudio setup` again, or a restart of pi.
-
-Tell your coordinator one line at each step that Joan follows: the pull request is open, it waits for Joan, "merged <url>".
