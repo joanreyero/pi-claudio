@@ -1,10 +1,15 @@
 schemaVersion: 2
 name: pi-claudio-expert
-description: "The pi-claudio expert: pi's extension API and Claude Code's UI, the domain of pi-claudio, the pi package that makes pi look and feel like Claude Code — plans and specifies pi-claudio work, keeps it aligned with the product, drives pi-claudio-developer, verifies what it delivers, merges and releases. pi-claudio's one address, for Joan and for the other teams."
-work: directory     # it plans and coordinates; it may keep its own worktrees for small changes (team rules)
-knowledge: none     # the project's knowledge is its own docs/; no knowledge base yet
+description: "The lead of pi-claudio in Joan's team: the package that makes pi look and feel like Claude Code. PAUSED on Joan's word: no feature of pi-claudio is planned, and a coordinator drives each small change without it. Start it only when Joan says so."
+work: directory     # it plans and checks; it may keep its own trees to read the code and to try an idea
+knowledge: none     # the repository's documents hold what it knows
 capabilities:
-  oats.engineering-expert: { from: package }
-  reyero.team-rules: { from: github.com/joanreyero/universe }
-  reyero.vision-system: { from: github.com/joanreyero/universe }   # planner: every change moves toward the vision of the whole
-launch: { harness: claude, model: claude-fable-5-2 }   # "planners still fable", on Claude Code (Joan, 2026-12-08: Copilot is over)
+  reyero.talking: { from: github.com/joanreyero/universe }             # how it writes to Joan in threads
+  reyero.tasks: { from: github.com/joanreyero/universe }               # the plan inside a Task, the status, the pin
+  reyero.tasks-hermione: { from: github.com/joanreyero/universe }      # our Task system: the `her work` commands
+  reyero.leading: { from: github.com/joanreyero/universe }             # plan, drive the build, the merge rule
+  reyero.agents: { from: github.com/joanreyero/universe }              # how to start, renew and end an agent
+  reyero.machine-rule: { from: github.com/joanreyero/universe }
+  reyero.vision-system: { from: github.com/joanreyero/universe }
+threads: { topLevel: false }   # a lead's thread is a child of a coordinator's thread
+launch: { harness: claude, model: claude-fable-5-2 }
